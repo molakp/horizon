@@ -169,8 +169,8 @@ The opening, then Play ([clip](docs/opening.webm)):
   [instance] [--remove]`; `HORIZON_LAUNCHER_DESKTOP` points it at another folder.
 - **Accounts and quick switch**: the top bar's account chip opens a menu of the signed-in
   Microsoft accounts. Picking one plays as it from the next Play; that account must own the game
-  ([Microsoft accounts](#microsoft-accounts)). There are no offline names: the project decided
-  that Horizon plays only with a Microsoft account that owns Minecraft: Java Edition. The
+  ([Microsoft accounts](#microsoft-accounts)). Upstream Horizon has no offline names; this fork adds an opt-in
+  [offline play with your own game files](#offline-play-with-your-own-game-files). The
   Console's Share log takes the account names out of the log. `horizon-launcher account select
   <name>`.
 - **Accent and Home background**: on top of Dark, Light or System, Settings > Launcher picks an
@@ -540,6 +540,17 @@ deletes as soon as it has read it. Sign out removes the tokens.
 Sign-in needs Horizon's own Azure app registration: its client ID is built in from
 `HORIZON_MSA_CLIENT_ID` (and `HORIZON_MSA_CLIENT_ID` at run time overrides it; empty = not
 configured). How it works: [docs/microsoft-account.md](../docs/microsoft-account.md).
+
+### Offline play with your own game files
+
+For a player who owns the game but can't or won't sign in here, an opt-in offline mode skips the
+account check: create `offline-play.txt` in the launcher's data folder (or set
+`HORIZON_LAUNCHER_OFFLINE=1`; `0` turns it off again). A `name:YourName` line in that file (or
+`HORIZON_LAUNCHER_OFFLINE_NAME`) sets the player name, from which the game derives vanilla's
+offline UUID; without one the game keeps a generated `PlayerNNNNN`. The game must be prepared from
+your own install (**From my install**, or `horizon-launcher prepare`); this mode never downloads
+Minecraft from Mojang. No session reaches the game, so it plays single player, LAN and
+offline-mode servers only: online-mode servers and Realms still need a signed-in account.
 
 ## Logs and crash reports
 

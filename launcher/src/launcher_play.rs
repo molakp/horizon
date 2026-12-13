@@ -823,7 +823,9 @@ impl Launcher {
                 }
             }
             say("reading the sign-in", tr("Reading the sign-in…"));
-            let session = if horizon_launcher::developer_offline::enabled(&tag) {
+            let session = if horizon_launcher::developer_offline::enabled(&tag)
+                || horizon_launcher::local_offline::enabled()
+            {
                 Ok(None)
             } else {
                 account::session_for_game(&backend::game_home()).map(Some)
@@ -1035,8 +1037,8 @@ fn take_queued_play(
 #[cfg(test)]
 mod tests {
     use super::{
-        clear_install_error_for, enqueue_install, take_next_install, take_queued_play,
-        InstallSource, QueuedInstall, QueuedPlay, Release, VecDeque,
+        InstallSource, QueuedInstall, QueuedPlay, Release, VecDeque, clear_install_error_for,
+        enqueue_install, take_next_install, take_queued_play,
     };
 
     fn queued() -> Option<(String, String)> {

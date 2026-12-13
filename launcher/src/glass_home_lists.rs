@@ -5,7 +5,7 @@
 //! (clicked twice) under the pointer. Dark appearance only.
 use super::*;
 use crate::glass_ui::{self as ui, white};
-use gpui::{deferred, ExternalPaths};
+use gpui::{ExternalPaths, deferred};
 use horizon_launcher::worlds::World;
 use horizon_theme::glass::{fill, ink, radius};
 use std::path::Path;
@@ -400,8 +400,9 @@ impl Launcher {
             &t,
         );
         // Signed out, Join signs in first, as Play does; otherwise a dimmed Join says why.
-        let signed_out =
-            self.owner == Some(false) && !horizon_launcher::developer_offline::selected();
+        let signed_out = self.owner == Some(false)
+            && !(horizon_launcher::developer_offline::selected()
+                || horizon_launcher::local_offline::enabled());
         let join = if signed_out && !offline {
             join.tooltip(ui::tip(tr("Sign in to join")))
                 .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {

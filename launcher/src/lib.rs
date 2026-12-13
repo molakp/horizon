@@ -31,6 +31,7 @@ pub mod java;
 pub mod java_launch;
 pub mod launch;
 pub mod loaders;
+pub mod local_offline;
 #[cfg(target_os = "macos")]
 mod mac_update;
 pub mod min_launcher;
