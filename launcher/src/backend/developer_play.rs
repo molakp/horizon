@@ -8,8 +8,12 @@ pub fn client_as(tag: &str, who: Option<&str>) -> Result<Command, String> {
     }
     play_step("reading the sign-in");
     let hint = |refused: String| format!("{refused} {}", crate::i18n::tr(SIGN_IN_HINT));
-    let session = if crate::developer_offline::enabled(tag) && who.is_none() {
+    let developer = crate::developer_offline::enabled(tag) && who.is_none();
+    let local = !developer && who.is_none() && crate::local_offline::enabled();
+    let session = if developer {
         crate::developer_offline::require_capability(tag)?;
+        None
+    } else if local {
         None
     } else {
         Some(match who {
@@ -42,6 +46,9 @@ pub fn client_as(tag: &str, who: Option<&str>) -> Result<Command, String> {
         if let Some(e) = account::take_unsaved() {
             eprintln!("{e}");
         }
+    } else if local {
+        crate::local_offline::mark(&mut cmd);
+        eprintln!("{}", crate::i18n::tr(crate::local_offline::NOTICE));
     } else {
         crate::developer_offline::mark(&mut cmd);
         eprintln!("{}", crate::i18n::tr(crate::developer_offline::NOTICE));

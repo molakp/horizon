@@ -318,7 +318,8 @@ impl Launcher {
                 ),
                 // Signed out, the button says "Sign in to play": the line says the same.
                 None if self.owner == Some(false)
-                    && !horizon_launcher::developer_offline::selected() =>
+                    && !(horizon_launcher::developer_offline::selected()
+                        || horizon_launcher::local_offline::enabled()) =>
                 {
                     tr("You haven't played this one yet. Sign in to start.").into()
                 }
@@ -713,7 +714,9 @@ impl Launcher {
                 )
             }
             None => {
-                let owner = if horizon_launcher::developer_offline::selected() {
+                let owner = if horizon_launcher::developer_offline::selected()
+                    || horizon_launcher::local_offline::enabled()
+                {
                     Some(true)
                 } else {
                     self.owner
@@ -1430,7 +1433,7 @@ mod tests {
 
     #[test]
     fn play_shows_one_ellipsis_while_reading_mods() {
-        use crate::i18n::{tr_in, Language};
+        use crate::i18n::{Language, tr_in};
 
         for (language, expected) in [
             (Language::English, "Reading the mods…"),

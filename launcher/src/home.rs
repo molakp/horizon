@@ -3,7 +3,7 @@
 //! what's new and joining a friend.
 use super::*;
 use crate::plate::alpha;
-use crate::shell::{action, c, label, Action};
+use crate::shell::{Action, action, c, label};
 use theme::night;
 
 impl Launcher {
@@ -302,7 +302,9 @@ impl Launcher {
         };
         match play_press(
             ready,
-            if horizon_launcher::developer_offline::selected() {
+            if horizon_launcher::developer_offline::selected()
+                || horizon_launcher::local_offline::enabled()
+            {
                 Some(true)
             } else {
                 self.owner

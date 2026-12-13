@@ -37,6 +37,10 @@ impl Launcher {
                 } else if let Some(e) = account::take_unsaved() {
                     self.client_error = Some(e);
                 }
+            } else if !horizon_launcher::developer_offline::enabled(&tag) {
+                horizon_launcher::local_offline::mark(&mut cmd);
+                self.owner = Some(true);
+                self.client_error = Some(tr(horizon_launcher::local_offline::NOTICE).into());
             } else {
                 if let Err(error) = horizon_launcher::developer_offline::require_capability(&tag) {
                     self.client_error = Some(error);
